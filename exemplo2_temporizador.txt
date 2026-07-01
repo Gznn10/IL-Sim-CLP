@@ -1,0 +1,8 @@
+// Confirmação de solo seco por 3 segundos (30 * 0.1s)
+LD I0
+TON T0 30
+
+// Liga a bomba se o timer concluir e não houver emergência
+LD T0.DN
+AND NOT I2
+OUT O0

@@ -1,0 +1,25 @@
+// 1. Conta 5 peças passando no sensor (I3)
+LD I3
+CTU C0 5
+
+// 2. Indica Lote Finalizado (O2)
+LD C0.DN
+OUT O2
+
+// 3. Inicia o timer de sopro de limpeza de 4s quando o lote acaba
+LD C0.DN
+TON T1 40
+
+// 4. Liga Exaustor (O1) apenas durante a limpeza (Lote cheio E Timer não acabou)
+LD C0.DN
+AND NOT T1.DN
+OUT O1
+
+// 5. Flag de Reset: Se a limpeza acabar (T1.DN) OU apertar Emergência (I2)
+LD T1.DN
+OR I2
+OUT M2
+
+// 6. Reseta o contador C0 usando a Flag criada
+LD M2
+RES C0

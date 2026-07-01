@@ -1,0 +1,11 @@
+// Conta 5 passagens no sensor (borda de subida)
+LD I3
+CTU C0 5
+
+// Quando chegar a 5, liga o alarme de lote finalizado
+LD C0.DN
+OUT O2
+
+// Se a emergência for apertada, reseta a contagem
+LD I2
+RES C0
