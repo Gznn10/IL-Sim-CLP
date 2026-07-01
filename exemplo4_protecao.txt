@@ -1,0 +1,20 @@
+// 1. Liga Exaustor (O1) se Temp (I1) alta E destravado (M1=0) E sem Emergência (I2=0)
+LD I1
+AND NOT M1
+AND NOT I2
+OUT O1
+
+// 2. Timer monitora: verifica se o exaustor está ligado há 8s direto
+LD O1
+TON T0 80
+
+// 3. Lógica de Trava: Se deu 8s, trava o motor ligando M1.
+// O "OR M1" faz o selo da memória. O "AND NOT I2" permite destravar.
+LD T0.DN
+OR M1
+AND NOT I2
+OUT M1
+
+// 4. Liga Alarme (O2) avisando o operador que o sistema de ventilação falhou
+LD M1
+OUT O2

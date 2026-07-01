@@ -1,0 +1,10 @@
+// Liga M0 se a Temperatura (I1) for alta OU se o próprio M0 já estiver ligado. 
+// A Emergência (I2) corta o selo.
+LD I1
+OR M0
+AND NOT I2
+OUT M0
+
+// Liga o Exaustor (O1) acompanhando o estado da memória M0
+LD M0
+OUT O1

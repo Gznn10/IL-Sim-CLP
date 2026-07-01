@@ -1,0 +1,54 @@
+// =================================================================
+// 1. CONTROLE DE INVENTÁRIO (CTU e CTD)
+// =================================================================
+// I3 (Sensor de Passagem) adiciona bandejas. Máximo de 5.
+LD I3
+CTU C0 5
+
+// I1 (Temp Alta) atua como falha: remove 1 bandeja da contagem (CTD).
+LD I1
+CTD C0 5
+
+// =================================================================
+// 2. IRRIGAÇÃO COM FILTRO DE RUÍDO (TON)
+// =================================================================
+// Aguarda 3 segundos (30) de solo seco constante para validar.
+LD I0
+TON T0 30
+
+// Liga a Bomba (O0) se validado e se NÃO houver Emergência (I2).
+LD T0.DN
+AND NOT I2
+OUT O0
+
+// =================================================================
+// 3. EXAUSTÃO COM RESFRIAMENTO ESTENDIDO (TOF e Memória)
+// =================================================================
+// Flag de resfriamento: Ativa se lote cheio (C0.DN) OU Temp Alta (I1).
+LD C0.DN
+OR I1
+OUT M0
+
+// TOF T1 mantém a flag ativa por mais 4 segs APÓS o M0 ser desligado.
+LD M0
+TOF T1 40
+
+// Liga o Exaustor (O1) baseado no TOF, desde que sem Emergência.
+LD T1.DN
+AND NOT I2
+OUT O1
+
+// =================================================================
+// 4. ALARME DE LOTE PRONTO E RESFRIADO
+// =================================================================
+// Liga Alarme (O2) se lote cheio E exaustor já terminou ciclo extra.
+LD C0.DN
+AND NOT T1.DN
+OUT O2
+
+// =================================================================
+// 5. PARADA DE EMERGÊNCIA GERAL (RES)
+// =================================================================
+// I2 acionado reseta a contagem do lote para zero.
+LD I2
+RES C0
